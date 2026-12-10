@@ -51,7 +51,7 @@
 
             <div style="margin-top: 28px; margin-bottom: 24px; line-height: 1.8;">
                 <p style="margin-bottom: 12px;">
-                    <strong>Model:</strong> <i>The full model is the object of a future presentation; only a short architecture description along with inference examples and model evaluation are provided here. Further architecture details will be shared with a link under <a href="index.html#publications">Publications</a> once published.</i>
+                    <strong>Model:</strong> <i>The full model is the object of a future publication; only a short architecture description along with inference examples and model evaluation are provided here. Further architecture details will be shared with a link under <a href="index.html#publications">Publications</a> once published.</i>
                 </p>
                 <p>
                     <i>If you are interested in testing the model on recorded EEG data or trying a real-time software implementation that includes the segmentation model (see <a href="real-time-monitoring-app.html"> real-time-monitoring-app</a>), please <a href="mailto:oel@bio.ens.psl.eu">contact me by email</a>.</i>
@@ -69,37 +69,8 @@
                 </ul>
             </div>
 
-            <div style="margin-top: 28px; margin-bottom: 24px; line-height: 1.8;">
-                <p style="margin-bottom: 12px;">
-                    <strong>Results:</strong> We give bellow the confusion matrix of the model on the test set and the an example of inference.  
-                <p style="margin-bottom: 12px;">
-                    Built on a modified 2D U-Net backbone, the model maps input EEG spectrograms directly to frame-level segmentation labels along the time axis through four core components:
-                </p>
-
-                <ul style="margin: 0 0 20px 25px; padding-left: 10px;">
-                    <li><strong>Encoder Backbone:</strong> A residual convolutional encoder that progressively downsamples the time-frequency spectrogram to extract hierarchical spectral and temporal representations.</li>
-                    <li><strong>Low-Frequency Zoom Branch:</strong> An auxiliary branch dedicated to the lowest frequency bands (&delta;, &theta;, &alpha;), where slow-wave rhythms are tightly concentrated and prone to dilution during pooling. Reinjecting these fine-grained features early in the encoder preserves slow-wave dynamics throughout the network.</li>
-                    <li><strong>Attention and PSD Bottleneck:</strong> A spectral context gate calibrates bottleneck features using the global power envelope, followed by factorized 2D axial attention—decomposing full 2D attention into lightweight sequential passes along frequency and time to capture cross-frequency relationships and long-range temporal dependencies with minimal computational overhead.</li>
-                    <li><strong>Decoder and 1D Temporal Head:</strong> Attention-gated skip connections suppress noise during upsampling before collapsing the frequency axis to output frame-by-frame class probabilities across time.</li>
-                </ul>
-            </div>
-
         </div>
 
-        <!-- Architecture Display Area -->
-        <div class="architecture-container" style="background: #f4f4f4; padding: 20px; border-radius: 12px; text-align: center;">
-            <h3 style="margin-bottom: 20px; color: var(--hero-sct-color);">Model Architecture</h3>
-            
-            <!-- For an Image: Uncomment the line below and add your file name -->
-            <!-- <img src="architecture.png" alt="Model Diagram" style="max-width: 100%; border-radius: 8px;"> -->
-
-            <!-- For a PDF Embed: -->
-            <embed src="architecture.pdf" type="application/pdf" width="100%" height="600px" style="border-radius: 8px;" />
-            
-            <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
-                If the PDF does not display, you can <a href="architecture.pdf" target="_blank" style="color: var(--header-color); font-weight: bold;">download it here</a>.
-            </p>
-        </div>
     </main>
 
     <footer style="text-align: center; padding: 20px; color: #5a8891; font-size: 0.8rem;">
