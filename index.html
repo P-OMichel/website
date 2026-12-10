@@ -25,10 +25,18 @@
         <!-- About Section -->
         <section id="about" class='hero-section'>
             <div class='section-content'>
+                <div class='hero-photo'>
+                    <img src='Figures/photo.jpg' alt='Portrait of Pierre-Olivier Michel' width='2160' height='4800'>
+                </div>
                 <div class='hero-details'>
                     <h2 class='title'>About</h2>
-                    <h3 class='subtitle'>PhD candidate in applied mathematics, AI and optimal control with reinforcement learning for applications in biomedical.</h3>
-                    <p class="affiliation">Harmonic and Multifractal Analysis team (LAMA, UPEC) / Applied Mathematics &amp; Computational Biology team (École Normale Supérieure – Ulm, PSL).</p>
+                    <div class='hero-intro'>
+                        <h3 class='subtitle'>PhD candidate in applied mathematics, AI and optimal control with reinforcement learning for applications in biomedical.</h3>
+                        <div class="affiliation">
+                            <span class="affiliation-item">Applied Mathematics &amp; Computational Biology team <span class="affiliation-inst">École Normale Supérieure – Ulm, PSL</span></span>
+                            <span class="affiliation-item">Harmonic and Multifractal Analysis team <span class="affiliation-inst">LAMA, UPEC</span></span>
+                        </div>
+                    </div>
                     <p class='description' style="margin-bottom: 15px;"> I am a final year PhD candidate building mathematical and machine learning methods for real-time physiological signal analysis and closed-loop clinical control. My work focuses on neural, hemodynamic, and capnography signals across three core areas:</p>
                     <li><strong>Signal detection and restoration:</strong> segmenting and correcting specific patterns across 1D waveforms and 2D time-frequency representations.</li>
                     <li><strong>Forecasting:</strong> predicting clinical events and future patient states from time-series and images data.</li>
@@ -47,18 +55,18 @@
         <section id="projects" class="projects-section">
             <h2 class="section-title">Projects</h2>
             <div class="projects-grid">
-                <a href="eeg-patterns-segmentation.html" class="project-card"><h3>EEG patterns segmentation</h3></a>
-                <a href="psd-segmentation.html" class="project-card"><h3>PSD peaks segmentation</h3></a>
-                <a href="sedation-level-prediction.html" class="project-card"><h3>Sedation level forecasting</h3></a>
-                <a href="optimal-control.html" class="project-card"><h3>Optimal control of sedation level</h3></a>
+                <a href="eeg-patterns-segmentation.html" class="project-card"><h3>EEG patterns segmentation</h3><p>A computer-vision neural network that segments EEG spectrograms into 9 clinical and artifact states, from adequate anesthesia to burst suppression.</p></a>
+                <a href="psd-segmentation.html" class="project-card"><h3>PSD peaks segmentation</h3><p>A lightweight neural network that detects resonant peaks in power spectra, robust to varying noise levels and peak shapes, for real-time use.</p></a>
+                <a href="sedation-level-prediction.html" class="project-card"><h3>Sedation level forecasting</h3><p>Predicting future sedation states and clinical events such as iso-electric suppressions from EEG time-series and spectrogram images.</p></a>
+                <a href="optimal-control.html" class="project-card"><h3>Optimal control of sedation level</h3><p>Applying optimal control and reinforcement learning to regulate anesthetic delivery and keep the patient stable around a target depth.</p></a>
             </div>
         </section>
 
         <section id="apps" class="projects-section">
             <h2 class="section-title">Apps</h2>
             <div class="projects-grid">
-                <a href="real-time-monitoring-app.html" class="project-card"><h3>Anesthesia real-time monitoring</h3></a>
-                <a href="review-monitoring-app.html" class="project-card"><h3>Anesthesia review monitoring</h3></a>
+                <a href="real-time-monitoring-app.html" class="project-card"><h3>Anesthesia real-time monitoring</h3><p>A clinician-facing app that displays EEG traces and spectrograms live, estimates sedation level and predicts suppressions 90 seconds ahead.</p></a>
+                <a href="review-monitoring-app.html" class="project-card"><h3>Anesthesia review monitoring</h3><p>A post-surgery visualization tool to replay recorded signals and annotations, helping assess and validate clinical protocols.</p></a>
             </div>
         </section>
 
@@ -67,24 +75,48 @@
             <h2 class="section-title">Publications</h2>
             <div class="scroll-container">
                 <div class="pub-card">
-                    <h4>OU digital twins</h4>
-                    <p>arxiv preprint (submitted to IEEE transactions on neuronal system)</p>
-                    <a href="https://arxiv.org/abs/2512.21768" target="_blank" rel="noopener noreferrer" class="pub-link">View Publication</a>
+                    <div>
+                        <span class="pub-status pub-status--published">Published</span>
+                        <h4>Forecasting Excessive Anesthesia Depth Using EEG &alpha;-Spindle Dynamics and Machine Learning</h4>
+                        <p class="pub-authors">C. Sun, <strong>P.-O. Michel</strong>, F. David, N. Rouach, D. Longrois, D. Holcman</p>
+                        <p class="pub-venue">IEEE Transactions on Neural Systems and Rehabilitation Engineering, 2026</p>
+                    </div>
                 </div>
                 <div class="pub-card">
-                    <h4>Multifractal Analysis</h4>
-                    <p>LAMA Journal, 2024</p>
-                    <a href="#" class="pub-link">Read More</a>
+                    <div>
+                        <span class="pub-status pub-status--preprint">Preprint</span>
+                        <h4>Numerical Twin with Two Dimensional Ornstein&ndash;Uhlenbeck Processes of Transient Oscillations in EEG Signal</h4>
+                        <p class="pub-authors"><strong>P.-O. Michel</strong>, C. Sun, S. Jaffard, D. Longrois, D. Holcman</p>
+                        <p class="pub-venue">arXiv:2512.21768 [q-bio.NC], 2025</p>
+                    </div>
+                    <a href="https://arxiv.org/abs/2512.21768" target="_blank" rel="noopener noreferrer" class="pub-link">View on arXiv</a>
                 </div>
                 <div class="pub-card">
-                    <h4>Neuronal Event Prediction</h4>
-                    <p>Computational Biology, 2025</p>
-                    <a href="#" class="pub-link">Read More</a>
+                    <div>
+                        <span class="pub-status pub-status--preprint">Preprint</span>
+                        <h4>Cortico-thalamic Excitatory-Inhibitory Dynamics Generates &alpha;-Wave Transient Patterns Encoding Anesthetic Brain States</h4>
+                        <p class="pub-authors">F. David, C. Sun, <strong>P.-O. Michel</strong>, J. Sibille, V. Crunelli, N. Rouach, D. Holcman</p>
+                        <p class="pub-venue">bioRxiv, 2026</p>
+                    </div>
+                    <a href="https://www.biorxiv.org/content/10.64898/2025.12.25.696413v3" target="_blank" rel="noopener noreferrer" class="pub-link">View on bioRxiv</a>
                 </div>
                 <div class="pub-card">
-                    <h4>Harmonic Analysis in Bio</h4>
-                    <p>ENS Ulm Press, 2026</p>
-                    <a href="#" class="pub-link">Read More</a>
+                    <div>
+                        <span class="pub-status pub-status--prep">In preparation</span>
+                        <h4>Local Quantile Blending for Correcting and Restoring Time-Frequency Transient Bursts</h4>
+                        <p class="pub-authors"><strong>P.-O. Michel</strong>, S. Jaffard, D. Holcman</p>
+                        <p class="pub-venue">Target: Applied and Computational Harmonic Analysis, 2026</p>
+                        <p class="pub-note">Covered with companion work under a joint patent filing.</p>
+                    </div>
+                </div>
+                <div class="pub-card">
+                    <div>
+                        <span class="pub-status pub-status--prep">In preparation</span>
+                        <h4>Generation and Deep-Learning Segmentation of Oscillatory Bands in Neural Power Spectra</h4>
+                        <p class="pub-authors"><strong>P.-O. Michel</strong>, D. Holcman</p>
+                        <p class="pub-venue">Target: IEEE Transactions on Neural Systems and Rehabilitation Engineering, 2026</p>
+                        <p class="pub-note">Covered with companion work under a joint patent filing.</p>
+                    </div>
                 </div>
             </div>
         </section>
