@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>EEG segmentation model | Portfolio</title>
+    <link rel='stylesheet' href='style.css'>
+</head>
+<body>
+    <header>
+        <nav class='navbar'>
+            <a href='index.html' class='nav-logo'> 
+                <h2 class='logo-text'>Back</h2>
+            </a>    
+            <ul class='nav-menu'>
+                <li class='nav-item'><a href='index.html#projects' class='nav-link'>Projects</a></li>
+                <li class='nav-item'><a href='index.html#contact' class='nav-link'>Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="padding: 80px 10%; min-height: 80vh;">
+        <h1 class="section-title" style="text-align: left; font-size: 40px;">Real-time monitoring app for the estimation of sedation level</h1>
+        
+        <div style="margin: 40px 0; line-height: 1.8; color: var(--dark-color);">
+            <p style="margin-bottom: 20px;">
+                App for the visualization of EEG traces and real-time estimation of the sedation level. It includes:
+
+            
+            <ul style="margin: 0 0 20px 25px; padding-left: 10px;">
+                <li><strong>Annotations:</strong> dedicated panel for the drugs injections and surgery comments synchronized with the EEG timestamps.</li>
+                <li><strong>Visualization:</strong> EEG trace, spectrogram with possibility to change contrast of colormap for better visualization, display of waves power proportions and suppression ratio, freeze option.</li>
+                <li><strong>IES prediction:</strong> machine learning based prediction of Iso-Electric Suppressions (IES) 90 seconds in advance to adjust the hypnotics drug level early.</li>
+                <li><strong>State chart:</strong> ladder indicating the current level of sedation.</li>
+                <li><strong>Automatic saving:</strong> Both EEG and annotations are automatically saved and can be visualized on the app (put ref).</li>
+                <li><strong>Vision based segmentation of EEG patterns:</strong> deep learning models to segment the different eeg pattern (put ref here to project) </li>
+            </ul>                
+
+            <p style="margin-bottom: 12px;">
+                The two images below represent the app user interface mid recording of a general anesthesia:
+            </p>
+
+
+            <figure style="margin: 30px 0; text-align: center;">
+                <img src="Figures/real-time_A_panel.png" alt="Real-time app first panel" style="max-width: 75%; height: auto; border-radius: 8px;">
+                <figcaption style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                    Real-time app for depth of sedation monitoring first panel. (Left) Annotation panel. (A) short EEG and spectrogram visualization. (B) sensitivity score to anesthesia drugs (top) and IES prediction score (bottom). 
+                    (C) Spectrogram and level of sedation state history. (Right) State schart ladder
+                </figcaption>
+            </figure>
+
+            <figure style="margin: 30px 0; text-align: center;">
+                <img src="Figures/real-time_B_panel.png" alt="Real-time app second panel" style="max-width: 75%; height: auto; border-radius: 8px;">
+                <figcaption style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                    Real-time app for depth of sedation monitoring second panel. (A) Spectrogram and level of sedation state history. (B) Power proportions history. (C) Suppression ratio history (proportion of time spent under heavy anesthesia patterns).
+                </figcaption>
+            </figure>
+
+            <p style="margin-bottom: 12px;">
+                <strong>Upcoming:</strong> future fonctionnalities of the app include the future project (put ref) state of sedation forecasting and optimal control on 
+                desired state selected by clinicians. 
+            </p>
+
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 20px; color: #5a8891; font-size: 0.8rem;">
+        &copy; 2026 Pierre-Olivier Michel
+    </footer>
+</body>
+</html>
