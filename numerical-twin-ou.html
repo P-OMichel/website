@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Numerical Twin of Transient EEG Oscillations | Portfolio</title>
+    <link rel='stylesheet' href='style.css'>
+</head>
+<body>
+    <header>
+        <nav class='navbar'>
+            <a href='index.html' class='nav-logo'> 
+                <h2 class='logo-text'>Back</h2>
+            </a>    
+            <ul class='nav-menu'>
+                <li class='nav-item'><a href='index.html#projects' class='nav-link'>Projects</a></li>
+                <li class='nav-item'><a href='index.html#contact' class='nav-link'>Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="padding: 80px 10%; min-height: 80vh;">
+        <h1 class="section-title" style="text-align: left; font-size: 40px;">Numerical Twin of Transient EEG Oscillations</h1>
+        
+        <div style="margin: 40px 0; line-height: 1.8; color: var(--dark-color);">
+            <p style="margin-bottom: 20px;">
+                <strong>Context:</strong> Brain rhythms like &alpha; and &delta; spindles often show up as short, irregular bursts rather than steady waves. We model narrowband burst activity as a two-dimensional Ornstein-Uhlenbeck (OU) process with three parameters decay rate, oscillation frequency, and noise level to build a compact "numerical twin" of transient EEG oscillations.
+            </p>
+
+            <ul style="margin: 0 0 20px 25px; padding-left: 10px;">
+                <li><strong>Parameter estimation:</strong> we perform two different estimation methods to estimate OU parameter corresponding to an EEG signal.The first fits the three OU parameters using signal amplitude distribution, autocorrelation and instantaneous frequency distribution on short segments. The second segments bursts and matches spindle duration, amplitude, inter-event intervals, and counts via grid search on OU parameter generate signals.</li>
+                <li><strong>Link and advantage for general anesthesia EEG:</strong> 2D OU process reproduces &alpha;-spindle morphology and band-limited spectra while exposing parameter trends that band power alone can miss.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 20px; color: #5a8891; font-size: 0.8rem;">
+        &copy; 2026 Pierre-Olivier Michel
+    </footer>
+</body>
+</html>

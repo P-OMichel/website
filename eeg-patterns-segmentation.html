@@ -51,9 +51,9 @@
 
             <div style="margin-top: 28px; margin-bottom: 24px; line-height: 1.8;">
                 <p style="margin-bottom: 12px;">
-                    <strong>Model:</strong> <i>The full model is the object of a future publication; only a short architecture description along with inference examples and model evaluation are provided here. Further architecture details will be shared with a link under <a href="index.html#publications">Publications</a> once published.</i>
+                    <strong>Model:</strong> <i>The full model is the object of a future publication; only a short architecture description along with inference examples and model evaluation are provided here. Current evaluation and training is done on internal dataset and will be done on public one for the publication. Further architecture details will be shared with a link under <a href="index.html#publications">Publications</a> once published.</i>
                 </p>
-                <p>
+                <p style="margin-bottom: 12px;">
                     <i>If you are interested in testing the model on recorded EEG data or trying a real-time software implementation that includes the segmentation model (see <a href="real-time-monitoring-app.html"> real-time-monitoring-app</a>), please <a href="mailto:oel@bio.ens.psl.eu">contact me by email</a>.</i>
                 </p>
 
@@ -61,12 +61,17 @@
                     Built on a modified 2D U-Net backbone, the model maps input EEG spectrograms directly to frame-level segmentation labels along the time axis through four core components:
                 </p>
 
-                <ul style="margin: 0 0 20px 25px; padding-left: 10px;">
+                <ul style="margin: 0 0 28px 25px; padding-left: 10px;">
                     <li><strong>Encoder Backbone:</strong> A residual convolutional encoder that progressively downsamples the time-frequency spectrogram to extract hierarchical spectral and temporal representations.</li>
                     <li><strong>Low-Frequency Zoom Branch:</strong> An auxiliary branch dedicated to the lowest frequency bands (&delta;, &theta;, &alpha;), where slow-wave rhythms are tightly concentrated and prone to dilution during pooling. Reinjecting these fine-grained features early in the encoder preserves slow-wave dynamics throughout the network.</li>
                     <li><strong>Attention and PSD Bottleneck:</strong> A spectral context gate calibrates bottleneck features using the global power envelope, followed by factorized 2D axial attention—decomposing full 2D attention into lightweight sequential passes along frequency and time to capture cross-frequency relationships and long-range temporal dependencies with minimal computational overhead.</li>
                     <li><strong>Decoder and 1D Temporal Head:</strong> Attention-gated skip connections suppress noise during upsampling before collapsing the frequency axis to output frame-by-frame class probabilities across time.</li>
                 </ul>
+
+                <p style="margin-bottom: 12px;">
+                    <strong>Evaluation &amp; Comparison with Commercial Monitors:</strong> Evaluated on held-out clinical anesthesia recordings at 0.1 s temporal resolution, the network achieves strong segmentation performance across all 9 classes, notably reaching 94% recall on Iso-Electric Suppression (IES) while reliably distinguishing true suppression from artifacts and &alpha;-suppression.
+                    On the other hand, standard commercial depth-of-anesthesia monitors such as BIS, Masimo SedLine, and GE Entropy rely on smoothed sliding windows and fixed amplitude thresholds that routinely miss brief suppression episodes and underestimate total suppression time compared with expert visual review.
+                </p>
             </div>
 
         </div>

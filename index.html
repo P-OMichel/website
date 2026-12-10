@@ -32,7 +32,7 @@
                     </div>
                     <div class='hero-details'>
                         <p class='description' style="font-size: 1.5rem; font-weight: 600; margin-bottom: 4px;">
-                            PhD Candidate in Applied Mathematics, signal processing, optimal control &amp; AI for Biomedical Signals 
+                            PhD Candidate in Applied Mathematics, Signal Processing, Optimal Control &amp; AI for Biomedical Signals
                         </p>
                         <p class="affiliation" style="font-size: 1rem; font-weight: 600; opacity: 0.85; margin-bottom: 24px;">
                             ENS (IBENS &ndash; PSL), LAMA (UPEC) &amp; SignalMed+
@@ -40,10 +40,10 @@
 
                         <div class='hero-full-description'>
                             <p>
-                                I am a final year PhD candidate at the applied mathematics, computational biology &amp; predictive medicine lab of ENS and multifractal, harmonic analysis lab of LAMA. I focus my research on deep learning, time-series forecasting & signal segmentation for biomedical signals. I developed multiple machine/deep learning based algorithms with use cases in anesthesia and also dedicate part of my work to translates biomedical signal research into real-time anesthesia state estimation and prediction software. They are currently deployed in hospitals in Paris and Sydney.
+                                I am in the final year of my PhD split between the applied mathematics, computational biology &amp; predictive medicine group at ENS and the multifractal and harmonic analysis group at LAMA. My work centers on deep learning, time-series forecasting, and signal segmentation for biomedical time series, with a strong focus on anesthesia and turning research models into real-time tools now used in hospitals in Paris and Sydney.
                             </p>
                             <p>
-                                I am now designing RL/world-model optimal control solutions for anesthetic dosing from EEG and capnography, and trying to expand time-series forecasting of anesthesia data with sequence models.
+                                Alongside this, I am working on sequence models for sedation forecasting and RL / world-model control for anesthetic dosing using EEG and capnography signals.
                             </p>
                         </div>
                     </div>
@@ -55,18 +55,19 @@
         <section id="projects" class="projects-section">
             <h2 class="section-title">Projects</h2>
             <div class="projects-grid">
-                <a href="eeg-patterns-segmentation.html" class="project-card"><h3>EEG patterns segmentation</h3><p>A computer-vision neural network that segments EEG spectrograms into 9 clinical and artifact states, from adequate anesthesia to burst suppression.</p></a>
-                <a href="psd-segmentation.html" class="project-card"><h3>PSD peaks segmentation</h3><p>A lightweight neural network that detects resonant peaks in power spectra, robust to varying noise levels and peak shapes, for real-time use.</p></a>
-                <a href="sedation-level-prediction.html" class="project-card"><h3>Sedation level forecasting</h3><p>Predicting future sedation states and clinical events such as iso-electric suppressions from EEG time-series and spectrogram images.</p></a>
-                <a href="optimal-control.html" class="project-card"><h3>Optimal control of sedation level</h3><p>Applying optimal control and reinforcement learning to regulate anesthetic delivery and keep the patient stable around a target depth.</p></a>
+                <a href="eeg-patterns-segmentation.html" class="project-card"><h3>EEG patterns segmentation</h3><p>Neural network that segments EEG spectrograms into 9 clinical and artifact states, from maintenance to burst suppression.</p></a>
+                <a href="psd-segmentation.html" class="project-card"><h3>PSD peaks segmentation</h3><p>Compact neural network for finding resonant peaks and frequency bands in noisy power spectra, built for real-time use.</p></a>
+                <a href="numerical-twin-ou.html" class="project-card"><h3>Numerical twin of EEG oscillations</h3><p>Two-dimensional Ornstein&ndash;Uhlenbeck modeling of transient EEG bursts to track spindle dynamics and state shifts.</p></a>
+                <a href="sedation-level-prediction.html" class="project-card"><h3>Sedation level forecasting</h3><p>Sequence models for forecasting upcoming sedation states and events like iso-electric suppressions from EEG and spectra.</p></a>
+                <a href="optimal-control.html" class="project-card"><h3>Optimal control of sedation level</h3><p>World-model and reinforcement learning approaches for regulating anesthetic dosing around a chosen sedation target.</p></a>
             </div>
         </section>
 
         <section id="apps" class="projects-section">
             <h2 class="section-title">Apps</h2>
             <div class="projects-grid">
-                <a href="real-time-monitoring-app.html" class="project-card"><h3>Anesthesia real-time monitoring</h3><p>A clinician-facing app that displays EEG traces and spectrograms live, estimates sedation level and predicts suppressions 90 seconds ahead.</p></a>
-                <a href="review-monitoring-app.html" class="project-card"><h3>Anesthesia review monitoring</h3><p>A post-surgery visualization tool to replay recorded signals and annotations, helping assess and validate clinical protocols.</p></a>
+                <a href="real-time-monitoring-app.html" class="project-card"><h3>Anesthesia real-time monitoring</h3><p>Live interface showing EEG traces and spectrograms, estimating sedation state, and flagging suppressions about 90 seconds ahead.</p></a>
+                <a href="review-monitoring-app.html" class="project-card"><h3>Anesthesia review monitoring</h3><p>Post-surgery viewer for replaying recorded signals alongside extracted features and drug/surgery annotations.</p></a>
             </div>
         </section>
 
@@ -81,6 +82,7 @@
                         <p class="pub-authors">C. Sun, <strong>P.-O. Michel</strong>, F. David, N. Rouach, D. Longrois, D. Holcman</p>
                         <p class="pub-venue">IEEE Transactions on Neural Systems and Rehabilitation Engineering, 2026</p>
                     </div>
+                    <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11599875" target="_blank" rel="noopener noreferrer" class="pub-link">View on IEEE</a>
                 </div>
                 <div class="pub-card">
                     <div>

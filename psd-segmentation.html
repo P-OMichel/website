@@ -20,15 +20,44 @@
     </header>
 
     <main style="padding: 80px 10%; min-height: 80vh;">
-        <h1 class="section-title" style="text-align: left; font-size: 40px;">EEG segmentation model</h1>
+        <h1 class="section-title" style="text-align: left; font-size: 40px;">Power spectrum peaks segmentation</h1>
         
         <div style="margin: 40px 0; line-height: 1.8; color: var(--dark-color);">
             <p style="margin-bottom: 20px;">
-                <strong>Context:</strong> In a multitude of fields the frequency components of a time-series give access to a better characterization of the system state. Such fields includes accoustics, seismology, biomedical and others. Often the frequency
-                components are studied on a segment of the signal though its power spectrum density (PSD) that may exhibit resonant peaks carrying information about the system. Here the focus is set on how to segment such peaks using a lightweight neural network for a potential
-                real-time implementation. Compared to standard signal processing algorithms, the deep learning approach allows to deal with the variability of the noise levels, peaks prominence and other shapes of the PSDs.
+                <strong>Context:</strong> Looking at the frequency content of a time series helps characterize how a system behaves across areas like acoustics, seismology, and biomedicine. On a power spectral density (PSD), resonant peaks often point to meaningful dynamics, but defining where a peak starts and ends is messy when the background slopes steeply or the spectrum is noisy. We focus here on segmenting those frequency bands with a small neural network fast enough for real-time use.
             </p>
 
+            <p style="margin-bottom: 48px;">
+                <strong>Method:</strong> Because noisy recordings rarely come with clean ground-truth frequency bands, we generate synthetic spectra with aperiodic background decay, different peak shapes, and realistic spectral noise. A deterministic routine finds reference intervals on the clean spectra using local baseline subtraction and boundary refinement, and a compact neural network learns to predict peaks and their frequency spans directly in one forward pass—no iterative curve fitting needed.
+            </p>
+
+            <div style="margin-top: 28px; margin-bottom: 24px; line-height: 1.8;">
+                <p style="margin-bottom: 12px;">
+                    <strong>Model:</strong> <i>This work is currently being prepared for publication, so only a high-level overview and initial evaluation are shown here. A link will be added under <a href="index.html#publications">Publications</a> once it is out.</i>
+                </p>
+                <p style="margin-bottom: 20px;">
+                    <i>If you want to try the model on your own signals or discuss a real-time setup, feel free to <a href="mailto:oel@bio.ens.psl.eu">send me an email</a>.</i>
+                </p>
+
+                <p style="margin-bottom: 12px;">
+                    The backbone is a shallow 1D U-Net with residual blocks and a narrow local receptive field. Given one noisy log-PSD, three heads run in parallel:
+                </p>
+
+                <ul style="margin: 0 0 28px 25px; padding-left: 10px;">
+                    <li><strong>Spectrum head:</strong> Cleans up estimator noise in the log-PSD while keeping background slopes and peak shapes intact.</li>
+                    <li><strong>Center head:</strong> Outputs a heatmap to locate peak centers without locking onto fixed canonical bands.</li>
+                    <li><strong>Boundary head:</strong> Predicts distances to the left and right edges of each peak so frequency bands can be read off directly.</li>
+                </ul>
+
+                <p style="margin-bottom: 12px;">
+                    <strong>Results:</strong> Tested against FOOOF (<em>specparam</em>) on synthetic anesthesia-like spectra across several noise levels, the network holds up better as spectra get noisier:
+                </p>
+
+                <ul style="margin: 0 0 20px 25px; padding-left: 10px;">
+                    <li><strong>Noise robustness:</strong> FOOOF's peak detection F<sub>1</sub> drops from <strong>0.83</strong> at low noise to <strong>0.62</strong> at high noise, whereas our U-Net stays between <strong>0.89</strong> and <strong>0.86</strong>.</li>
+                    <li><strong>General anesthesia EEG:</strong> On real EEG recordings, it picks up low-frequency (&delta;) and &alpha; peaks cleanly without turning high-frequency noise into false peaks.</li>
+                </ul>
+            </div>
         </div>
     </main>
 

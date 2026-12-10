@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>RL &amp; World-Model Anesthesia Control | Portfolio</title>
+    <link rel='stylesheet' href='style.css'>
+</head>
+<body>
+    <header>
+        <nav class='navbar'>
+            <a href='index.html' class='nav-logo'> 
+                <h2 class='logo-text'>Back</h2>
+            </a>    
+            <ul class='nav-menu'>
+                <li class='nav-item'><a href='index.html#projects' class='nav-link'>Projects</a></li>
+                <li class='nav-item'><a href='index.html#contact' class='nav-link'>Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="padding: 80px 10%; min-height: 80vh;">
+        <h1 class="section-title" style="text-align: left; font-size: 40px;">RL &amp; World-Model Optimal Control of Anesthesia</h1>
+        
+        <div style="margin: 40px 0; line-height: 1.8; color: var(--dark-color);">
+            <p style="margin-bottom: 20px;">
+                <strong>Context:</strong> Planned for the third year of my PhD, this project builds on our monitoring and forecasting work to explore closed-loop decision support for anesthetic drug dosing. Pairing brain activity from EEG with respiratory trends from capnography gives a fuller view of how a patient responds during surgery.
+            </p>
+
+            <p style="margin-bottom: 20px;">
+                <strong>Approach:</strong> Since training reinforcement learning (RL) policies directly on patients is unsafe, the goal is to learn a predictive world model of EEG and capnography dynamics to simulate patient responses and optimize dosing policies under strict safety constraints. The project is still in its early stages, so details are brief for now—if you want to swap ideas or discuss a collaboration, feel free to <a href="mailto:oel@bio.ens.psl.eu">send me an email</a>.
+            </p>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 20px; color: #5a8891; font-size: 0.8rem;">
+        &copy; 2026 Pierre-Olivier Michel
+    </footer>
+</body>
+</html>
